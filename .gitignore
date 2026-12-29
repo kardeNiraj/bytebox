@@ -34,7 +34,6 @@ Thumbs.db
 
 # AGY
 .agents/
-docs/
 
 *.md
 !README.md
