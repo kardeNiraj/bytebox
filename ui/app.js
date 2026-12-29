@@ -592,6 +592,9 @@ async function refreshFiles(toolName) {
 
 async function selectTool(toolName) {
   state.activeToolName = toolName;
+  if (window.location.hash !== `#${toolName}`) {
+    history.replaceState(null, "", `#${toolName}`);
+  }
   state.feedback = null;
   state.formValues = {};
 
@@ -625,7 +628,11 @@ async function init() {
     setStatus("status-operational", "Operational");
     state.tools = await apiJson("/api/tools");
     if (state.tools.length > 0) {
-      await selectTool(state.tools[0].name);
+      const hashName = window.location.hash.replace(/^#/, "");
+      const initial = state.tools.some((t) => t.name === hashName)
+        ? hashName
+        : state.tools[0].name;
+      await selectTool(initial);
     } else {
       renderSidebar();
       renderWorkspace();
