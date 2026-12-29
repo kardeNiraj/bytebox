@@ -71,6 +71,8 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   gap: 2px;
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .segmented-btn {
@@ -101,6 +103,8 @@
 .code-editor,
 .code-output {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 340px;
   max-height: 520px;
   padding: var(--space-md);
@@ -564,11 +568,11 @@
 
 @media (max-width: 820px) {
   .img-compare-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .diff-inputs-grid,
   .diff-side-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .diff-pane:first-child {
@@ -579,6 +583,12 @@
 
 @media (max-width: 720px) {
   .metrics-strip {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .code-editor,
+  .code-output,
+  .tree-container {
+    min-height: 220px;
   }
 }

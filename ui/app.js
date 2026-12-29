@@ -78,9 +78,18 @@ const els = {
   status: document.getElementById("backend-status"),
   countBadge: document.getElementById("tools-count-badge"),
   sidebarFilter: document.getElementById("sidebar-filter"),
+  sidebar: document.getElementById("sidebar"),
+  sidebarBackdrop: document.getElementById("sidebar-backdrop"),
+  mobileNavToggle: document.getElementById("mobile-nav-toggle"),
   nav: document.getElementById("tool-nav"),
   workspace: document.getElementById("workspace"),
 };
+
+function setMobileNavOpen(open) {
+  els.sidebar?.classList.toggle("is-open", open);
+  els.sidebarBackdrop?.classList.toggle("is-open", open);
+  els.mobileNavToggle?.setAttribute("aria-expanded", String(open));
+}
 
 function escapeHtml(str) {
   return String(str)
@@ -606,6 +615,7 @@ async function selectTool(toolName) {
   }
 
   renderSidebar();
+  setMobileNavOpen(false);
   await refreshFiles(toolName);
 
   // Pre-select the first available input file if none is set
@@ -618,6 +628,17 @@ async function selectTool(toolName) {
 }
 
 async function init() {
+  els.mobileNavToggle?.addEventListener("click", () => {
+    const isOpen = els.sidebar?.classList.contains("is-open");
+    setMobileNavOpen(!isOpen);
+  });
+
+  els.sidebarBackdrop?.addEventListener("click", () => setMobileNavOpen(false));
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setMobileNavOpen(false);
+  });
+
   els.sidebarFilter?.addEventListener("input", () => {
     state.sidebarQuery = els.sidebarFilter.value;
     renderSidebar();

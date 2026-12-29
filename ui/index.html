@@ -15,18 +15,34 @@
   <body>
     <div class="app-shell">
       <header class="topbar">
-        <div class="topbar-brand">
-          <svg class="icon icon-nav" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7" rx="1.5" />
-            <rect x="14" y="3" width="7" height="7" rx="1.5" />
-            <rect x="3" y="14" width="7" height="7" rx="1.5" />
-            <rect x="14" y="14" width="7" height="7" rx="1.5" />
-          </svg>
-          <span>Bytebox</span>
+        <div class="topbar-left">
+          <button
+            id="mobile-nav-toggle"
+            type="button"
+            class="btn btn-sm btn-ghost btn-icon mobile-only"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="sidebar"
+          >
+            <svg class="icon icon-nav" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+          </button>
+          <div class="topbar-brand">
+            <svg class="icon icon-nav" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            <span>Bytebox</span>
+          </div>
         </div>
 
         <div class="topbar-right">
-          <span id="tools-count-badge" class="runtime-tag">0 tools</span>
+          <span id="tools-count-badge" class="runtime-tag hide-mobile">0 tools</span>
           <div id="backend-status" class="status">
             <span class="status-dot" aria-hidden="true"></span>
             <span>Connecting…</span>
@@ -34,8 +50,10 @@
         </div>
       </header>
 
+      <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
       <div class="app-body">
-        <aside class="sidebar" aria-label="Available tools">
+        <aside id="sidebar" class="sidebar" aria-label="Available tools">
           <div class="sidebar-search">
             <input
               id="sidebar-filter"
