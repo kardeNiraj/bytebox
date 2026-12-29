@@ -1,0 +1,16 @@
+[package]
+name = "bytebox-backend"
+version = "0.1.0"
+edition = "2024"
+description = "Rust backend orchestrating Rust and Python utility tools for Bytebox."
+
+[dependencies]
+anyhow = "1.0"
+async-trait = "0.1"
+axum = { version = "0.8", features = ["multipart"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.0", features = ["full"] }
+tower-http = { version = "0.6", features = ["cors", "fs", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

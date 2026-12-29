@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Bytebox — Base Reset, Global Typography & Spacing
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Global Focus State */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Typography Hierarchy */
+h1,
+.page-heading {
+  margin: 0;
+  font-size: var(--text-page-heading);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+h2,
+.section-heading {
+  margin: 0;
+  font-size: var(--text-section-heading);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+h3,
+.card-heading {
+  margin: 0;
+  font-size: var(--text-card-heading);
+  font-weight: var(--weight-card-heading);
+  line-height: var(--leading-snug);
+  color: var(--text-primary);
+}
+
+p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.supporting-text {
+  font-size: var(--text-supporting);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+.muted-text {
+  color: var(--text-muted);
+}
+
+.technical-label,
+code,
+kbd,
+pre {
+  font-family: var(--font-mono);
+  font-size: var(--text-technical);
+  font-weight: var(--weight-medium);
+}
+
+code {
+  padding: 2px var(--space-xs);
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+hr.divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: var(--space-xl) 0;
+}
+
+/* Layout & Spacing Helpers */
+.page-container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-3xl) var(--space-xl);
+}
+
+.stack-xs { display: flex; flex-direction: column; gap: var(--space-xs); }
+.stack-sm { display: flex; flex-direction: column; gap: var(--space-sm); }
+.stack-md { display: flex; flex-direction: column; gap: var(--space-md); }
+.stack-lg { display: flex; flex-direction: column; gap: var(--space-lg); }
+.stack-xl { display: flex; flex-direction: column; gap: var(--space-xl); }
+.stack-2xl { display: flex; flex-direction: column; gap: var(--space-2xl); }
+
+.row-xs { display: flex; align-items: center; gap: var(--space-xs); }
+.row-sm { display: flex; align-items: center; gap: var(--space-sm); }
+.row-md { display: flex; align-items: center; gap: var(--space-md); }
+.row-lg { display: flex; align-items: center; gap: var(--space-lg); }

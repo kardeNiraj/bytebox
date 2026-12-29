@@ -1,0 +1,8 @@
+.git
+.venv
+backend/target
+**/__pycache__
+input/*
+output/*
+*.pdf
+.DS_Store

@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: bytebox
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: TOOLKIT_ROOT
+        value: /app
+      - key: PYTHONUNBUFFERED
+        value: "1"

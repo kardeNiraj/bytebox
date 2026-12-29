@@ -1,0 +1,4 @@
+markdown>=3.7
+weasyprint>=60.0
+pypdf>=5.0.0
+segno>=1.6.0
