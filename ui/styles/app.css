@@ -315,8 +315,18 @@
 }
 
 @media (max-width: 768px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
   .mobile-only {
     display: inline-flex;
+  }
+
+  .topbar {
+    padding: 0 var(--space-lg);
   }
 
   .hide-mobile {
@@ -375,6 +385,14 @@
 }
 
 @media (max-width: 520px) {
+  .workspace {
+    padding: var(--space-md);
+  }
+
+  .card {
+    padding: var(--space-md);
+  }
+
   .file-row {
     flex-wrap: wrap;
     gap: var(--space-sm);
