@@ -8,7 +8,7 @@
 
 ## Overview
 
-**Bytebox** brings together **17 everyday utilities** across development, documents, design, DevOps, and productivity in a single, distraction-free workspace. Every tool runs locally in your browser or inside a self-contained container — no accounts, no tracking, and no external SaaS dependencies.
+**Bytebox** brings together **18 everyday utilities** across development, documents, design, DevOps, and productivity in a single, distraction-free workspace. Every tool runs locally in your browser or inside a self-contained container — no accounts, no tracking, and no external SaaS dependencies.
 
 - **Hybrid Rust + Python runtime:** An `axum` HTTP server (`bytebox-backend`) handles static assets, file uploads (`input/<tool_name>/`), output streaming (`output/<tool_name>/`), and native Rust tools, while a persistent Python worker (`python -m toolkit.worker`) keeps `weasyprint`, `pypdf`, `Pillow`, and `segno` warm in memory.
 - **Unified workspace:** Consistent layout, keyboard-friendly controls, live metrics, and one-click copy, download, or server-side export across every tool.
@@ -16,7 +16,7 @@
 
 ---
 
-## Toolkit (17 Utilities)
+## Toolkit (18 Utilities)
 
 | Category | Tool | Runtime | Capabilities |
 | :--- | :--- | :--- | :--- |
@@ -33,6 +33,7 @@
 | **Documents** | **Image Optimizer** | `python` | Compress, resize (aspect-ratio preserved), convert PNG/JPEG/WebP, compare before/after sizes |
 | **Documents** | **CSV Explorer** | `rust` | Auto-detect delimiters, filter rows, toggle column visibility, sort columns, export modified CSV |
 | **Design** | **Color Studio** | `rust` | Convert HEX/RGB/HSL, check WCAG AA & AAA contrast ratios, preview combinations, generate palettes |
+| **Design** | **Icon Generator** | `client` | Generate multi-platform icons (`favicon.ico`, iOS `AppIcon.appiconset`, macOS `.iconset`, Android `mipmap-*`, Windows MSIX/tiles) + `manifest.json` as a ZIP package client-side |
 | **Design** | **Type Generator** | `rust` | Infer TypeScript interfaces, Rust `serde` structs, Go structs, Python dataclasses & Java classes from JSON |
 | **DevOps** | **ENV Studio** | `rust` | Parse, edit, validate & compare `.env` files with secret masking enabled by default |
 | **DevOps** | **Cron Builder** | `rust` | Visual 5-field cron schedule editor, human-readable translation & next 5 execution timestamps |
@@ -53,6 +54,9 @@
 
 ### Color Studio
 ![Bytebox — Color Studio](docs/screenshots/color-studio.png)
+
+### Icon Generator
+![Bytebox — Icon Generator](docs/screenshots/icon-generator.png)
 
 ### Cron Builder
 ![Bytebox — Cron Builder](docs/screenshots/cron-builder.png)

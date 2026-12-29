@@ -13,6 +13,7 @@ use crate::tools::csv_explorer::CsvExplorerTool;
 use crate::tools::diff_compare::DiffCompareTool;
 use crate::tools::env_studio::EnvStudioTool;
 use crate::tools::hash_generator::HashGeneratorTool;
+use crate::tools::icon_generator::IconGeneratorTool;
 use crate::tools::json_studio::JsonStudioTool;
 use crate::tools::jwt_inspector::JwtInspectorTool;
 use crate::tools::regex_playground::RegexPlaygroundTool;
@@ -57,6 +58,7 @@ async fn main() -> anyhow::Result<()> {
     registry.register(Arc::new(HashGeneratorTool::new()));
     registry.register(Arc::new(CsvExplorerTool::new()));
     registry.register(Arc::new(ColorStudioTool::new()));
+    registry.register(Arc::new(IconGeneratorTool::new()));
     registry.register(Arc::new(TypeGeneratorTool::new()));
     registry.register(Arc::new(EnvStudioTool::new()));
     registry.register(Arc::new(CronBuilderTool::new()));

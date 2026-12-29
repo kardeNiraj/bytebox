@@ -5,6 +5,7 @@ pub mod csv_explorer;
 pub mod diff_compare;
 pub mod env_studio;
 pub mod hash_generator;
+pub mod icon_generator;
 pub mod json_studio;
 pub mod jwt_inspector;
 pub mod regex_playground;
@@ -108,6 +109,10 @@ mod tests {
             (
                 Box::new(cron_builder::CronBuilderTool::new()),
                 HashMap::from([("expression".into(), json!("0 9 * * 1-5"))]),
+            ),
+            (
+                Box::new(icon_generator::IconGeneratorTool::new()),
+                HashMap::from([("app_name".into(), json!("Bytebox"))]),
             ),
         ];
 

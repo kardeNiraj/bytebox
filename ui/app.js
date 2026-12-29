@@ -6,6 +6,7 @@ import { renderCsvExplorer } from "./tools/csv-explorer.js";
 import { renderDiffCompare } from "./tools/diff-compare.js";
 import { renderEnvStudio } from "./tools/env-studio.js";
 import { renderHashGenerator } from "./tools/hash-generator.js";
+import { renderIconGenerator } from "./tools/icon-generator.js";
 import { renderImageOptimizer } from "./tools/image-optimizer.js";
 import { renderJsonStudio } from "./tools/json-studio.js";
 import { renderJwtInspector } from "./tools/jwt-inspector.js";
@@ -24,6 +25,7 @@ const TOOL_RENDERERS = {
   "diff-compare": renderDiffCompare,
   "env-studio": renderEnvStudio,
   "hash-generator": renderHashGenerator,
+  "icon-generator": renderIconGenerator,
   "image-optimizer": renderImageOptimizer,
   "json-studio": renderJsonStudio,
   "jwt-inspector": renderJwtInspector,
@@ -185,7 +187,9 @@ function renderSidebar() {
                                   ? ICONS.table
                                   : tool.name === "color-studio"
                                     ? ICONS.palette
-                                    : tool.name === "type-generator"
+                                    : tool.name === "icon-generator"
+                                      ? ICONS.image
+                                      : tool.name === "type-generator"
                                       ? ICONS.code
                                       : tool.name === "env-studio"
                                         ? ICONS.sliders
